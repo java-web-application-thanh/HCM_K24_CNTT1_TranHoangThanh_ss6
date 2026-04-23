@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html layout:decorate="layout/main"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<div layout:fragment="content">
+
+  <style>
+    .highlight {
+      background-color: yellow;
+      font-weight: bold;
+    }
+  </style>
+
+  <h2>Danh sách sách</h2>
+
+  <table border="1">
+    <tr>
+      <th>ID</th>
+      <th>Tên</th>
+      <th>Giá</th>
+    </tr>
+
+    <tr th:each="b : ${books}"
+        th:classappend="${b.price >= 300000} ? 'highlight'">
+
+      <td th:text="${b.id}"></td>
+      <td>
+        <a th:href="@{/books/{id}(id=${b.id})}"
+           th:text="${b.name}"></a>
+      </td>
+      <td th:text="${b.price}"></td>
+    </tr>
+  </table>
+
+</div>
+</html>
